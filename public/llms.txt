@@ -1,0 +1,29 @@
+---
+name: Saiyad Amir Hamza
+role: AI Engineer (in making) | RAG Systems Builder
+skills: [Python, SQL, RAG, Embeddings, ML Fundamentals, Linux]
+interests: [AI/ML, NVIDIA Ecosystem, Mathematics, Open Source]
+projects:
+  - name: Islamic Scholar RAG Chatbot
+    tech: [Python, SQL, LlamaIndex, FAISS, Java/Android]
+    description: A RAG-based chatbot answering Islamic scholarship questions with grounded, cited responses.
+---
+
+# Saiyad Amir Hamza
+Building RAG systems, learning ML, and making AI accessible.
+
+## About
+MCA student at Presidency University, Bangalore. Passionate about AI/ML, RAG systems, open-source AI, and the NVIDIA ecosystem. Dedicated to building practical AI projects and documenting the technical journey.
+
+## Focus
+- Building RAG pipelines
+- Vector search and embeddings
+- AI/ML engineering fundamentals
+- Math for AI (Probability/Linear Algebra)
+
+## Projects
+### Islamic Scholar RAG Chatbot
+A RAG-based chatbot leveraging semantic search over scholarship data, built with Python and indexed via FAISS, deployed as an Android APK.
+
+## Contact
+- GitHub: https://github.com/Hamza-Learner

@@ -1,0 +1,27 @@
+{
+  "version": "15.0.7",
+  "name": "hamza-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "framer-motion": "^11.2.5",
+    "lucide-react": "^0.383.0",
+    "next": "^15.0.7",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5",
+    "sass-embedded": "^1.80.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

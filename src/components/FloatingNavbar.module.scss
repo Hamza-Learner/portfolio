@@ -1,0 +1,509 @@
+.navbar {
+  position: fixed;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.navInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--surface-border);
+  border-radius: 9999px;
+  pointer-events: auto;
+  overflow: hidden; /* Clips progressBar cleanly inside the rounded pill */
+  box-shadow:
+    0 8px 32px rgba(3, 7, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.visible .navInner {
+  background: rgba(10, 16, 30, 0.9);
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow:
+    0 12px 40px rgba(3, 7, 18, 0.6),
+    0 0 40px rgba(6, 182, 212, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brandBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2));
+  border: 1px solid rgba(6, 182, 212, 0.35);
+}
+
+.brandIcon {
+  color: #22d3ee;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--text-main);
+}
+
+.navLink.active {
+  color: #22d3ee;
+}
+
+.activePillBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  z-index: 0;
+}
+
+.navLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.themeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  border-radius: 9999px;
+  color: var(--primary-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.themeBtn:hover {
+  background: rgba(6, 182, 212, 0.22);
+  transform: rotate(15deg);
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(3, 7, 18, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 9999px;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+}
+
+.actionBtn:hover {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.4);
+  color: #22d3ee;
+}
+
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  border-radius: 9999px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menuBtn:hover {
+  background: rgba(6, 182, 212, 0.2);
+}
+
+/* Scroll Progress Bar — Inside .navInner, clipped by border-radius + overflow: hidden */
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #06b6d4, #38bdf8, #a855f7);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.7);
+}
+
+/* Mobile Menu Drawer */
+.mobileMenu {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background: rgba(10, 16, 30, 0.94);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(3, 7, 18, 0.75);
+}
+
+.mobileLinksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 14px;
+  min-height: 48px;
+  transition: all 0.2s ease;
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  color: #22d3ee;
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.mobileLinkIcon {
+  flex-shrink: 0;
+  color: #06b6d4;
+}
+
+.mobileActions {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.mobileAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-height: 44px;
+  background: rgba(3, 7, 18, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.mobileAction:hover {
+  border-color: #06b6d4;
+  color: #22d3ee;
+}
+
+/* Mobile Bottom Thumb-Friendly Floating Dock */
+.mobileBottomDock {
+  display: none;
+}
+
+/* Lightweight Ambient Cursor Ring (never hides native cursor, zero lag) */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(6, 182, 212, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    width 0.2s cubic-bezier(0.2, 0, 0, 1),
+    height 0.2s cubic-bezier(0.2, 0, 0, 1),
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cursor.visible {
+  opacity: 1;
+}
+
+.cursor.hovering {
+  width: 44px;
+  height: 44px;
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.85);
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+:global([data-theme='light']) .navbar.visible .navInner {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(8, 145, 178, 0.28);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme='light']) .navLink {
+  color: #475569;
+}
+
+:global([data-theme='light']) .navLink:hover,
+:global([data-theme='light']) .navLink.active {
+  color: #0e7490;
+}
+
+:global([data-theme='light']) .mobileMenu,
+:global([data-theme='light']) .mobileBottomDock {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme='light']) .mobileLink {
+  background: rgba(241, 245, 249, 0.85);
+  color: #1e293b;
+}
+
+:global([data-theme='light']) .dockItem {
+  color: #475569;
+}
+
+:global([data-theme='light']) .dockItemActive {
+  color: #0e7490;
+}
+@media (max-width: 960px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .menuBtn {
+    display: flex;
+  }
+
+  .navInner {
+    width: 100%;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 0.75rem;
+    padding: 0 0.75rem;
+  }
+
+  .navInner {
+    padding: 0.5rem 0.875rem;
+    max-width: 100%;
+  }
+
+  .themeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.28);
+  border-radius: 9999px;
+  color: var(--primary-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.themeBtn:hover {
+  background: rgba(6, 182, 212, 0.22);
+  transform: rotate(15deg);
+}
+
+.actionBtn {
+    display: none;
+  }
+
+  .mobileBottomDock {
+    position: fixed;
+    bottom: 0.875rem;
+    left: 0.875rem;
+    right: 0.875rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0.375rem;
+    background: rgba(10, 16, 30, 0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(6, 182, 212, 0.22);
+    border-radius: 22px;
+    box-shadow:
+      0 12px 36px rgba(3, 7, 18, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .dockItem {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    flex: 1;
+    min-height: 48px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 16px;
+    transition: color 0.2s ease;
+  }
+
+  .dockItemActive {
+    color: #22d3ee;
+  }
+
+  .dockActiveBg {
+    position: absolute;
+    inset: 2px;
+    border-radius: 14px;
+    background: rgba(6, 182, 212, 0.14);
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    z-index: 0;
+  }
+
+  .dockIcon,
+  .dockLabel {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+
+/* AETHER-Style Right-Side Vertical Chapter Rail */
+.chapterRail {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.chapterItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.15rem 0;
+  color: var(--text-muted);
+  opacity: 0.55;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.chapterItem:hover,
+.chapterActive {
+  opacity: 1;
+  color: var(--primary-text);
+}
+
+.chapterLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.chapterTick {
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.chapterActive .chapterTick {
+  width: 26px;
+}
+
+@media (max-width: 1180px) {
+  .chapterRail {
+    display: none;
+  }
+}
