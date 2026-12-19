@@ -1,6 +1,6 @@
-'use client'
+﻿'use client'
 
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Brain, Cpu, Database, Terminal, Globe, Layers, Sparkles } from 'lucide-react'
 import styles from './InteractiveSkills.module.scss'
@@ -58,6 +58,60 @@ const learningNow = [
   { name: 'NVIDIA NeMo & Blueprints', icon: Globe },
   { name: 'CUDA / GPU Computing Basics', icon: Terminal },
 ]
+
+function useInView<T extends HTMLElement>(threshold = 0.25) {
+  const ref = useRef<T | null>(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+
+    // Fallback for environments without IntersectionObserver (old WebViews)
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      setInView(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setInView(true)
+            observer.disconnect()
+          }
+        })
+      },
+      { threshold, rootMargin: '0px 0px -8% 0px' },
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [threshold])
+
+  return { ref, inView }
+}
+
+function SkillBar({ level, accent, delay }: { level: number; accent: string; delay: number }) {
+  const { ref, inView } = useInView<HTMLDivElement>(0.35)
+
+  return (
+    <div className={styles.skillBarTrack} ref={ref}>
+      <div
+        className={`${styles.skillBarFill} ${inView ? styles.inView : ''}`}
+        style={
+          {
+            backgroundColor: accent,
+            '--skill-level': level / 100,
+            '--skill-delay': `${delay}s`,
+            '--skill-duration': '1.1s',
+            animationDelay: `${delay}s`,
+          } as React.CSSProperties
+        }
+      />
+    </div>
+  )
+}
 
 export default function InteractiveSkills() {
   return (
@@ -131,20 +185,11 @@ export default function InteractiveSkills() {
                         {skill.level}%
                       </span>
                     </div>
-                    <div className={styles.skillBarTrack}>
-                      <motion.div
-                        className={styles.skillBarFill}
-                        style={{ backgroundColor: cat.accent }}
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: skill.level / 100 }}
-                        viewport={{ once: true, margin: '-40px' }}
-                        transition={{
-                          duration: 0.9,
-                          delay: 0.1 + sIdx * 0.04,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                      />
-                    </div>
+                    <SkillBar
+                      level={skill.level}
+                      accent={cat.accent}
+                      delay={0.1 + sIdx * 0.04}
+                    />
                   </div>
                 ))}
               </div>
