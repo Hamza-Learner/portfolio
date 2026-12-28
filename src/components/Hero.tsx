@@ -236,7 +236,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.2, 0, 0, 1] }}
         >
-          <div className={styles.hologramCard}>
+          <div className={`${styles.hologramCard} liquid-glass liquid-glass-2 liquid-glass-hover`}>
             <div className={styles.cardGlow} />
 
             {/* Top Profile / Portrait Strip */}

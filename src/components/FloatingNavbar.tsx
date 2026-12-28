@@ -110,7 +110,7 @@ export default function FloatingNavbar() {
       {/* Top Floating Pill Navbar */}
       <header className={`${styles.navbar} ${isScrolled ? styles.visible : ''}`}>
         <motion.div
-          className={styles.navInner}
+          className={`${styles.navInner} liquid-glass liquid-glass-2 liquid-glass-hover`}
           initial={{ opacity: 0, y: -24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
