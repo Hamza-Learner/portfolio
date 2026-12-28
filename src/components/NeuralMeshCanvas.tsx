@@ -36,14 +36,19 @@ export default function NeuralMeshCanvas() {
       })
     }
 
-    let mouseX = width / 2
-    let mouseY = height / 2
+    let mouseX = -9999
+    let mouseY = -9999
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX
       mouseY = e.clientY
     }
-    window.addEventListener('mousemove', handleMouseMove)
+    const handleMouseLeave = () => {
+      mouseX = -9999
+      mouseY = -9999
+    }
+    window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    window.addEventListener('mouseleave', handleMouseLeave)
 
     const render = () => {
       ctx.clearRect(0, 0, width, height)
@@ -74,13 +79,13 @@ export default function NeuralMeshCanvas() {
         if (p.x < 0 || p.x > width) p.vx *= -1
         if (p.y < 0 || p.y > height) p.vy *= -1
 
-        // Mouse gravity pull (M3 physics feel)
+        // Subtle mouse attraction with inner buffer so nodes never clump/stick
         const mdx = mouseX - p.x
         const mdy = mouseY - p.y
         const mdist = Math.sqrt(mdx * mdx + mdy * mdy)
-        if (mdist < 180) {
-          p.x += mdx * 0.02
-          p.y += mdy * 0.02
+        if (mdist > 42 && mdist < 135) {
+          p.x += mdx * 0.004
+          p.y += mdy * 0.004
         }
 
         ctx.beginPath()
@@ -97,6 +102,7 @@ export default function NeuralMeshCanvas() {
     return () => {
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mouseleave', handleMouseLeave)
       cancelAnimationFrame(animationFrameId)
     }
   }, [])
