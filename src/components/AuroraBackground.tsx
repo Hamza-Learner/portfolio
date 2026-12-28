@@ -22,11 +22,11 @@ export default function AuroraBackground() {
     }
     window.addEventListener('resize', handleResize)
 
-    // Aurora gradient blobs
+    // Aurora gradient blobs — vibrant enough to visibly refract through Liquid Glass
     const blobs = [
-      { x: width * 0.1, y: height * 0.2, r: Math.min(width, height) * 0.4, color: 'rgba(6, 182, 212, 0.08)', speedX: 0.15, speedY: 0.1, angle: 0 },
-      { x: width * 0.9, y: height * 0.3, r: Math.min(width, height) * 0.35, color: 'rgba(168, 85, 247, 0.06)', speedX: -0.12, speedY: 0.18, angle: Math.PI },
-      { x: width * 0.5, y: height * 0.8, r: Math.min(width, height) * 0.3, color: 'rgba(245, 158, 11, 0.05)', speedX: 0.08, speedY: -0.12, angle: Math.PI / 2 },
+      { x: width * 0.18, y: height * 0.22, r: Math.min(width, height) * 0.46, color: 'rgba(6, 182, 212, 0.22)', mid: 'rgba(6, 182, 212, 0.08)', speedX: 0.22, speedY: 0.14, angle: 0 },
+      { x: width * 0.78, y: height * 0.35, r: Math.min(width, height) * 0.44, color: 'rgba(139, 92, 246, 0.18)', mid: 'rgba(139, 92, 246, 0.07)', speedX: -0.18, speedY: 0.2, angle: Math.PI },
+      { x: width * 0.48, y: height * 0.78, r: Math.min(width, height) * 0.40, color: 'rgba(56, 189, 248, 0.20)', mid: 'rgba(56, 189, 248, 0.06)', speedX: 0.14, speedY: -0.16, angle: Math.PI / 2 },
     ]
 
     let scrollY = 0
@@ -40,7 +40,7 @@ export default function AuroraBackground() {
 
       blobs.forEach((blob) => {
         // Slow orbital movement
-        blob.angle += 0.0003
+        blob.angle += 0.0005
         blob.x += Math.cos(blob.angle) * blob.speedX
         blob.y += Math.sin(blob.angle) * blob.speedY
 
@@ -52,7 +52,7 @@ export default function AuroraBackground() {
           blob.x, blob.y + parallaxY, blob.r
         )
         gradient.addColorStop(0, blob.color)
-        gradient.addColorStop(0.5, blob.color.replace('0.08', '0.03').replace('0.06', '0.02').replace('0.05', '0.015'))
+        gradient.addColorStop(0.5, blob.mid)
         gradient.addColorStop(1, 'transparent')
 
         ctx.beginPath()
