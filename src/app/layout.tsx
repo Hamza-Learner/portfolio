@@ -60,6 +60,16 @@ export default function RootLayout({
         <meta name="color-scheme" content="light dark" />
       </head>
       <body className="antialiased selection:bg-cyan-500 selection:text-black">
+        {/* Hidden SVG Optical Lens Filter for True Transparent Liquid Glass Refraction */}
+        <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none' }} aria-hidden="true">
+          <defs>
+            <filter id="liquid-lens" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise" />
+              <feGaussianBlur in="noise" stdDeviation="4" result="smoothNoise" />
+              <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
         <FloatingNavbar />
         <AuroraBackground />
         {children}
