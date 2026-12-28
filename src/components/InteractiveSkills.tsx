@@ -219,7 +219,7 @@ export default function InteractiveSkills() {
             {learningNow.map((item) => {
               const Icon = item.icon
               return (
-                <div key={item.name} className={styles.masteringPill}>
+                <div key={item.name} className={`${styles.masteringPill} liquid-glass m3-state-layer`}>
                   <Icon size={16} className={styles.masteringIcon} />
                   <span>{item.name}</span>
                 </div>

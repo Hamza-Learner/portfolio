@@ -41,28 +41,23 @@ export default function FloatingNavbar() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light')
 
   useEffect(() => {
-    const saved = localStorage.getItem('portfolio-theme') as 'dark' | 'light' | null
+    const saved = localStorage.getItem('portfolio-theme-v2') as 'dark' | 'light' | null
     const initial = saved || 'light'
     setTheme(initial)
     document.documentElement.setAttribute('data-theme', initial)
-  }, [])
-
-  useEffect(() => {
-    const saved = localStorage.getItem('portfolio-theme') as 'dark' | 'light' | null
-    const initial = saved || 'dark'
-    setTheme(initial)
-    document.documentElement.setAttribute('data-theme', initial)
+    document
+      .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', initial === 'light' ? '#f5f3ee' : '#030712')
   }, [])
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
     document.documentElement.setAttribute('data-theme', next)
-    localStorage.setItem('portfolio-theme', next)
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f5f3ee' : '#030712')
-    setTheme(next)
-    document.documentElement.setAttribute('data-theme', next)
-    localStorage.setItem('portfolio-theme', next)
+    localStorage.setItem('portfolio-theme-v2', next)
+    document
+      .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute('content', next === 'light' ? '#f5f3ee' : '#030712')
   }
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {

@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#030712',
+  themeColor: '#f5f3ee',
 }
 
 export const metadata: Metadata = {
@@ -55,9 +55,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" data-theme="light" className={`${outfit.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <meta name="color-scheme" content="dark" />
+        <meta name="color-scheme" content="light dark" />
       </head>
       <body className="antialiased selection:bg-cyan-500 selection:text-black">
         <FloatingNavbar />

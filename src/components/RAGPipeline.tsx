@@ -108,15 +108,13 @@ export default function RAGPipeline() {
             <React.Fragment key={step.id}>
               <motion.button
                 type="button"
-                className={`${styles.stageNode} ${isActive ? styles.stageActive : ''}`}
+                className={`${styles.stageNode} liquid-glass m3-state-layer ${isActive ? styles.stageActive : ''}`}
                 onClick={() => setActiveId(step.id)}
                 style={{ '--stage-accent': step.accent } as MotionStyle}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                whileHover={{ y: -4 }}
-                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.2, 0, 0, 1] }}
               >
                 <div className={styles.stageTop}>
                   <span className={styles.stageNum}>{step.stepNum}</span>
@@ -145,7 +143,7 @@ export default function RAGPipeline() {
       <AnimatePresence mode="wait">
         <motion.div
           key={activeStep.id}
-          className={styles.inspector}
+          className={`${styles.inspector} liquid-glass liquid-glass-2`}
           style={{ '--stage-accent': activeStep.accent } as MotionStyle}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

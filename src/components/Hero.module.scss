@@ -249,13 +249,13 @@
 
 .hologramCard {
   position: relative;
-  background: var(--surface-color);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid var(--surface-border);
-  border-radius: 26px;
+  background: var(--lg-bg);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--lg-border);
+  border-radius: 28px;
   padding: 1.5rem;
-  box-shadow: 0 24px 60px rgba(3, 7, 18, 0.35);
+  box-shadow: var(--lg-shadow), inset 1px 1px 0 var(--lg-sheen);
   overflow: hidden;
 }
 

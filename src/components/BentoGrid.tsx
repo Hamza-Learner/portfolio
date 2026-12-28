@@ -69,12 +69,11 @@ export default function BentoGrid() {
         {cards.map((card, index) => (
           <motion.article
             key={card.title}
-            className={styles.card}
-            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.7, ease: [0.2, 0, 0, 1], delay: 0.2 + index * 0.1 }}
-            whileTap={{ scale: 0.98 }}
+            className={`${styles.card} liquid-glass liquid-glass-hover m3-state-layer`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.55, ease: [0.2, 0, 0, 1], delay: index * 0.06 }}
           >
             <div className={styles.cardInner} style={{ '--accent-color': card.accent } as React.CSSProperties}>
               <div className={styles.cardIconWrapper}>

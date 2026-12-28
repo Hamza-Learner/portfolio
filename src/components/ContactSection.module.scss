@@ -59,13 +59,13 @@
 
 .formCard,
 .card {
-  background: var(--surface-color);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--surface-border);
-  border-radius: 26px;
+  background: var(--lg-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--lg-border);
+  border-radius: 28px;
   padding: 2rem;
-  box-shadow: 0 20px 50px rgba(3, 7, 18, 0.18);
+  box-shadow: var(--lg-shadow), inset 1px 1px 0 var(--lg-sheen);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;

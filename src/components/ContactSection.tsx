@@ -105,7 +105,7 @@ export default function ContactSection() {
 
         <div className={styles.grid}>
           {/* Left: Direct Contact Form */}
-          <form className={styles.formCard} onSubmit={handleSubmit}>
+          <form className={`${styles.formCard} liquid-glass liquid-glass-2`} onSubmit={handleSubmit}>
             <div className={styles.statusBox}>
               <span className={styles.statusPulse} />
               <span className={styles.statusText}>Direct Inbox Delivery Enabled</span>
@@ -198,7 +198,7 @@ export default function ContactSection() {
           </form>
 
           {/* Right: Direct Email Copy + LinkedIn + GitHub + Instagram */}
-          <div className={styles.card}>
+          <div className={`${styles.card} liquid-glass liquid-glass-2`}>
             <div className={styles.emailContainer}>
               <div className={styles.emailDisplay}>
                 <Mail className={styles.emailIcon} size={20} />

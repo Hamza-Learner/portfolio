@@ -133,7 +133,7 @@ export default function ProjectSpotlight() {
         </p>
 
         {/* Interactive Filter Tabs */}
-        <div className={styles.filterBar} role="tablist" aria-label="Filter projects by category">
+        <div className={`${styles.filterBar} liquid-glass`} role="tablist" aria-label="Filter projects by category">
           {filters.map((f) => {
             const isActive = activeFilter === f.id
             return (
@@ -172,14 +172,12 @@ export default function ProjectSpotlight() {
               <motion.article
                 key={proj.id}
                 layout
-                className={`${styles.projectCard} ${proj.featured ? styles.featuredCard : ''}`}
+                className={`${styles.projectCard} liquid-glass liquid-glass-hover m3-state-layer ${proj.featured ? styles.featuredCard : ''}`}
                 style={{ '--proj-accent': proj.accent } as MotionStyle}
-                initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.04, ease: [0.2, 0, 0, 1] }}
               >
                 <div className={styles.cardTopGlow} />
 

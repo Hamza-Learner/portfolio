@@ -307,8 +307,8 @@
 }
 
 :global([data-theme='light']) .filterBar {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(15, 23, 42, 0.12);
+  background: var(--lg-bg);
+  border-color: var(--lg-border);
 }
 
 :global([data-theme='light']) .filterBtn {
@@ -321,9 +321,9 @@
 }
 
 :global([data-theme='light']) .projectCard {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+  background: var(--lg-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow), inset 1px 1px 0 var(--lg-sheen);
 }
 
 :global([data-theme='light']) .projectName,
